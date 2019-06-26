@@ -51,3 +51,12 @@ header {
     background-color: #FD9250;
     color: #494747;
 }
+
+.logo img {
+    height: 80px;
+    width: auto;
+    background-color: #FD9250;
+    border-radius: 100%;
+    display: inline-block;
+
+}
