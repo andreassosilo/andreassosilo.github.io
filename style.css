@@ -1,5 +1,45 @@
 body {
     font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    max-width: 1366px;
+    position: relative;
+    margin: auto;
+    grid-row-gap: 10px;
+    grid-template: repeat(4, 400px) / repeat(2, 400px);
+    justify-content: center;
+}
+
+header {
+    grid-area: 1/1/2/3;
+}
+
+.aboutlogo {
+    grid-area: 2/1/3/2;
+}
+
+.about {
+    grid-area: 2/2/3/3;
+}
+
+.skilllogo {
+    grid-area: 3/1/4/2;
+}
+
+.skill {
+    grid-area: 3/2/4/3;
+}
+
+.contactlogo {
+    grid-area: 4/1/5/2;
+}
+
+.contact {
+    grid-area: 4/2/5/3;
 }
 
 .box-black {
