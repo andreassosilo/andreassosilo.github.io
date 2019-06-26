@@ -4,12 +4,23 @@ body {
     text-align: center;
 }
 
+p {
+    font-size: 17px;
+    text-align: left;
+    vertical-align: middle;
+    padding: 60px 60px 60px 60px;
+}
+
+.contact img {
+    height: 20px;
+    width: auto;
+}
+
 .container {
     display: grid;
     max-width: 1366px;
     position: relative;
     margin: auto;
-    grid-row-gap: 10px;
     grid-template: repeat(4, 400px) / repeat(2, 400px);
     justify-content: center;
 }
@@ -77,4 +88,11 @@ nav img {
 .contactlogo img {
     height: 200px;
     width: auto;
+}
+
+.inline {
+    display: inline-block;
+    width: 250px;
+    height: auto;
+    text-align: justify;
 }
