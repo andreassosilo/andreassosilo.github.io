@@ -20,6 +20,7 @@ header {
 
 .aboutlogo {
     grid-area: 2/1/3/2;
+    font-size: 40px;
 }
 
 .about {
@@ -28,6 +29,7 @@ header {
 
 .skilllogo {
     grid-area: 3/1/4/2;
+    font-size: 40px;
 }
 
 .skill {
@@ -36,6 +38,7 @@ header {
 
 .contactlogo {
     grid-area: 4/1/5/2;
+    font-size: 40px;
 }
 
 .contact {
@@ -52,11 +55,26 @@ header {
     color: #494747;
 }
 
-.logo img {
+/* Navigation Logo*/
+nav img {
     height: 80px;
     width: auto;
     background-color: #FD9250;
     border-radius: 100%;
     display: inline-block;
+}
 
+.aboutlogo img {
+    height: 200px;
+    width: auto;
+}
+
+.skilllogo img {
+    height: 200px;
+    width: auto;
+}
+
+.contactlogo img {
+    height: 200px;
+    width: auto;
 }
