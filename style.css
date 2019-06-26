@@ -1,3 +1,13 @@
 body {
     font-family: 'Roboto', sans-serif;
 }
+
+.box-black {
+    background-color: #494747;
+    color: #FD9250;
+}
+
+.box-orange {
+    background-color: #FD9250;
+    color: #494747;
+}
