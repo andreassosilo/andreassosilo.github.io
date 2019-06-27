@@ -4,11 +4,22 @@ body {
     text-align: center;
 }
 
+h1 {
+    font-size: 60px;
+    margin-bottom: 0px;
+}
+
+h4 {
+    font-size: 30px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
 p {
     font-size: 17px;
     text-align: left;
-    vertical-align: middle;
-    padding: 60px 60px 60px 60px;
+    /* vertical-align: middle; */
+    padding: 0px 50px;
 }
 
 .contact img {
@@ -53,26 +64,45 @@ header {
 }
 
 .contact {
+    position: relative;
     grid-area: 4/2/5/3;
 }
 
 .box-black {
+    position: relative;
     background-color: #494747;
     color: #FD9250;
 }
 
 .box-orange {
+    position: relative;
     background-color: #FD9250;
     color: #494747;
 }
 
+.center-paragraph {
+   position: absolute;
+   margin: 0 auto;
+   top: 50%;
+   transform: translate(0, -50%);
+}
+
 /* Navigation Logo*/
-nav img {
-    height: 80px;
-    width: auto;
+.border-logo {
+    position: relative;
+    height: 120px;
+    width: 120px;
     background-color: #FD9250;
     border-radius: 100%;
     display: inline-block;
+}
+
+.resize-image {
+    position: absolute;
+    height: 75px;
+    width: auto;
+    left: 19%;
+    top: 16%;
 }
 
 .aboutlogo img {
@@ -90,9 +120,22 @@ nav img {
     width: auto;
 }
 
+.link-image {
+    vertical-align: middle;
+}
+
 .inline {
     display: inline-block;
     width: 250px;
     height: auto;
+    vertical-align: middle;
     text-align: justify;
+    font-size: 20px !important;
+    margin: 0px;
+}
+
+.inline-paragraph {
+    display: inline-block;
+    margin: 0px;
+    padding-right: 10px;
 }
