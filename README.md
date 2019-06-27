@@ -1,6 +1,7 @@
 # andreassosilo.github.io
 Andreas' Personal Web Page
-Please visit: https://andreassosilo.github.io/ - automatic!
+
+Please visit: https://andreassosilo.github.io/
 
 About This Site: 
 ----------------
