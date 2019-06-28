@@ -9,8 +9,11 @@ body {
     text-align: center;
 }
 
+/* index.html
+==============*/
+
 /* Hover icon transition*/
-ul {
+#homepage ul {
     margin: 0;
     padding: 0;
     position: absolute;
@@ -20,7 +23,7 @@ ul {
     transform: translate(-50%,-50%);
 }
 
-ul li {
+#homepage ul li {
     list-style: none;
     float: left;
     margin:10px;
@@ -37,7 +40,7 @@ ul li {
     z-index: 1;
 }
 
-ul li::before {
+#homepage ul li::before {
     content: '';
     width: 100%;
     height: 100%;
@@ -51,27 +54,28 @@ ul li::before {
     z-index: -1;
 }
 
-ul li:hover::before {
+#homepage ul li:hover::before {
     transform: scale(.9);
 }
 
-ul li:hover a{
+#homepage ul li:hover a{
     color: #FD9250;
 }
 
-ul li a{
+#homepage ul li a{
     color: #494747;
 }
 
 /* Text transition below icon*/
-.logo {
+#homepage .logo {
     position: relative;
-  }
-.logo-image {
+}
+
+#homepage .logo-image {
     transition: transform .5s;
-  }
+}
   
-.logo-text {
+#homepage .logo-text {
     color: #FD9250;
     font-size: 12px !important;
     font-weight: bold;
@@ -83,42 +87,41 @@ ul li a{
     bottom: -70px;
     left: 0;
     right: 0;
-  }
+}
 
-.logo:hover .logo-image {
+#homepage .logo:hover .logo-image {
     transform: translateY(-20px);
-  }
+}
   
-  .logo:hover .logo-text {
+#homepage .logo:hover .logo-text {
     opacity: 1;
-  }
-
+}
 
 /* Web page header*/
-h1 {
+#homepage h1 {
     font-size: 60px;
     margin-bottom: 0px;
     margin-block-start: 0;
 }
 
-h4 {
+#homepage h4 {
     font-size: 30px;
     margin-top: 10px;
     margin-bottom: 10px;
 }
 
-p {
+#homepage p {
     font-size: 17px;
     text-align: left;
     padding: 0px 50px;
 }
 
-.contact img {
+#homepage .contact img {
     height: 20px;
     width: auto;
 }
 
-.container {
+#homepage .container {
     display: grid;
     max-width: 1366px;
     position: relative;
@@ -127,7 +130,7 @@ p {
     justify-content: center;
 }
 
-header {
+#homepage header {
     display: grid;
     height: 400px;
     width: 800px;
@@ -136,73 +139,73 @@ header {
     margin-bottom: 5px;
 }
 
-.aboutlogo {
+#homepage .aboutlogo {
     grid-area: 1/1/2/2;
     font-size: 40px;
 }
 
-.about {
+#homepage .about {
     grid-area: 1/2/2/3;
 }
 
-.skilllogo {
+#homepage .skilllogo {
     grid-area: 2/1/3/2;
     font-size: 40px;
 }
 
-.skill {
+#homepage .skill {
     grid-area: 2/2/3/3;
 }
 
-.contactlogo {
+#homepage .contactlogo {
     grid-area: 3/1/4/2;
     font-size: 40px;
 }
 
-.contact {
+#homepage .contact {
     position: relative;
     grid-area: 3/2/4/3;
 }
 
-.box-black {
+#homepage .box-black {
     position: relative;
     background-color: #494747;
     color: #FD9250;
 }
 
-.box-orange {
+#homepage .box-orange {
     position: relative;
     background-color: #FD9250;
     color: #494747;
 }
 
-.center-paragraph {
+#homepage .center-paragraph {
    position: absolute;
    top: 50%;
    width: 100%;
    transform: translate(0, -50%);
 }
 
-.aboutlogo img {
+#homepage .aboutlogo img {
     height: 200px;
     width: auto;
 }
 
-.skilllogo img {
+#homepage .skilllogo img {
     height: 200px;
     width: auto;
 }
 
-.contactlogo img {
+#homepage .contactlogo img {
     height: 200px;
     width: auto;
 }
 
-.link-image {
+#homepage .link-image {
     vertical-align: middle;
 }
 
-.inline {
+#homepage .inline {
     display: inline-block;
     width: 250px;
     height: auto;
@@ -213,10 +216,14 @@ header {
     color: #FD9250 !important;
 }
 
-.inline-paragraph {
+#homepage .inline-paragraph {
     display: inline-block;
     margin: 8px;
     padding-right: 10px;
     padding-left: 0px;
     text-decoration: none;
 }
+
+/* blog.html
+==============*/
+
