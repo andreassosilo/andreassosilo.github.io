@@ -1,4 +1,4 @@
-/* Smooth scrool down after clicking the icon*/
+/* Smooth scroll down after clicking the icon*/
 html {
   scroll-behavior: smooth;
 }
