@@ -3,16 +3,16 @@ Andreas' Personal Web Page
 
 Please visit: https://andreassosilo.github.io/
 
-About This Site: 
+## About This Site: 
 ----------------
 This is my personal web page created using HTML5 and CSS3 in June 2019.
 
-Used Tags & Syntaxex:
+## Used Tags & Syntaxex:
 ---------------------
 TBA
 
 
-# About Me
+## About Me
 <img align="right" width="170" height="170" src="https://github.com/andreassosilo/andreassosilo.github.io/blob/master/Assets/programmer_black.png">
 
 My name is Andreas Sosilo, currently taking part in coding bootcamp for web development. My career aspiration is to become a full stack web developer using skills and technologies such as JavaScript, HTML, CSS, React and Node.js.
