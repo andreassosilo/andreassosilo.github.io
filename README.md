@@ -4,11 +4,9 @@ Andreas' Personal Web Page
 Please visit: https://andreassosilo.github.io/
 
 ## About This Site: 
-----------------
 This is my personal web page created using HTML5 and CSS3 in June 2019.
 
 ## Used Tags & Syntaxex:
----------------------
 TBA
 
 
