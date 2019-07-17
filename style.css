@@ -8,6 +8,14 @@ body {
   text-align: center;
 }
 
+/* Ensure text remains visible durint webfront load
+@font-face {
+  font-family: 'Roboto';
+  font-display: sans-serif;
+  src: local('Roboto'), url(https://fonts.googleapis.com/css?family=Roboto) format('woff2');
+}
+*/
+
 /* index.html
 ==============*/
 
