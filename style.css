@@ -215,6 +215,8 @@ header {
 .link-image {
   vertical-align: middle;
   padding: 10px;
+  color: #f3aa4e;
+  font-size: 20px;
 }
 
 .inline {
