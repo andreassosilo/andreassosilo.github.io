@@ -30,12 +30,12 @@ ul li {
   height: 100px;
   line-height: 100px;
   text-align: center;
-  background: #fd9250;
+  background: #f3aa4e;
   border-radius: 50%;
   font-size: 50px;
   position: relative;
   transition: 0.5s ease-in-out;
-  color: #494747;
+  color: #111820;
   z-index: 1;
 }
 
@@ -46,7 +46,7 @@ ul li::before {
   position: absolute;
   top: 0;
   left: 0;
-  background: #494747;
+  background: #111820;
   border-radius: 50%;
   transform: scale(0);
   transition: 0.5s ease-in-out;
@@ -58,11 +58,11 @@ ul li:hover::before {
 }
 
 ul li:hover a {
-  color: #fd9250;
+  color: #f3aa4e;
 }
 
 ul li a {
-  color: #494747;
+  color: #111820;
 }
 
 /* Text transition below icon*/
@@ -75,7 +75,7 @@ ul li a {
 }
 
 .logo-text {
-  color: #fd9250;
+  color: #f3aa4e;
   font-size: 12px !important;
   font-weight: bold;
   text-align: center;
@@ -173,14 +173,14 @@ header {
 
 .box-black {
   position: relative;
-  background-color: #494747;
-  color: #fd9250;
+  background-color: #111820;
+  color: #f3aa4e;
 }
 
 .box-orange {
   position: relative;
-  background-color: #fd9250;
-  color: #494747;
+  background-color: #f3aa4e;
+  color: #111820;
 }
 
 .center-paragraph {
@@ -218,7 +218,7 @@ header {
   text-align: justify;
   font-size: 20px !important;
   margin: 0px;
-  color: #fd9250 !important;
+  color: #f3aa4e !important;
 }
 
 .inline-paragraph {
