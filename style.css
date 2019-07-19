@@ -138,7 +138,6 @@ p {
   position: relative;
   margin: auto;
   grid-template: repeat(3, 400px) / repeat(2, 400px);
-  justify-content: center;
 }
 
 header {
