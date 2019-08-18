@@ -1,5 +1,5 @@
 # andreassosilo.github.io
-Andreas' Personal Web Page
+:gear: Andreas' Personal Web Page
 
 Please visit: https://andreassosilo.github.io/
 
