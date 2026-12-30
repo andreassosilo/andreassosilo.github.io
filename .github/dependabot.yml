@@ -4,6 +4,13 @@ updates:
     directory: '/'
     schedule:
       interval: monthly
+    # Routine Node type upgrades travel with the LTS pin. Keep security updates eligible.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
     groups:
       test-tools:
         patterns: ['vitest', '@vitest/*', '@testing-library/*', 'jsdom']

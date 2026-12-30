@@ -1,10 +1,10 @@
 # Andreas Sosilo · Berlin after dark
 
+[![Andreas Sosilo’s portfolio homepage showing a developer at a laptop above Berlin’s night skyline, with links to projects and a character switcher](docs/portfolio.webp)](https://andreassosilo.dev/)
+
 [Portfolio](https://andreassosilo.dev/) · [Projects](https://andreassosilo.dev/#projects) · [Playground](https://andreassosilo.dev/#playground) · [LinkedIn](https://www.linkedin.com/in/andreassosilo/) · [Build and browser tests](https://github.com/andreassosilo/andreassosilo.github.io/actions/workflows/portfolio.yml)
 
 I’m Andreas, a fullstack engineer in Berlin. I build web apps and APIs with TypeScript and write tests for the moments when software surprises people. If a dialog closes when you press Escape, but your keyboard focus disappears, did it really work? That’s the kind of question you can try in **Pass or bug?**
-
-![The Berlin skyline at night, with the Fernsehturm under a violet band of stars](public/art/berlin.webp)
 
 ## Bringing Berlin to life
 
@@ -83,7 +83,7 @@ These are the direct dependencies in [package.json](package.json). [package-lock
 
 ## Run locally
 
-Use Node.js 24 LTS (24.13 or newer) or Node.js 26 and npm. The lockfile fixes the dependency graph.
+Use Node.js 26.15.1 LTS and npm. Both local development and CI use the version pinned in [`.nvmrc`](.nvmrc). With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in the project root to install and select it.
 
 ```bash
 npm ci
@@ -119,17 +119,18 @@ On a supported Linux CI runner, install browser libraries using `npx playwright 
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `npm run format:check`         | Prettier across the source, tests, configuration and documentation                                                  |
 | `npm run typecheck`            | Strict TypeScript, including tests and configuration                                                                |
+| `npm run test:node`            | LTS eligibility and matching Node versions in the runtime, manifests, type declarations and README                  |
 | `npm run test:unit`            | Time zones, motion, geometry, navigation and every answer combination                                               |
 | `npm run test:integration`     | React interactions, focus, score, render lifecycle, simulated loss of graphics context                              |
 | `npm run test:coverage`        | 95% minimum for each of lines, functions, statements and branches. The browser bootstrap is exercised by Playwright |
 | `npm run build`                | Types, Vite, static rendering, fragment targets, URL and asset checks, size budgets                                 |
-| `npm run verify`               | Formatting, coverage and build                                                                                      |
+| `npm run verify`               | Node.js version checks, formatting, coverage and build                                                              |
 | `npm run test:e2e`             | Production build in Chromium, Firefox, WebKit and Pixel 7 / iPhone 14 emulations                                    |
 | `npm run test:a11y`            | Automated WCAG checks, keyboard interaction, reduced motion, narrow viewports and no-JavaScript behavior            |
 | `npm run verify:all`           | Full local verification. Install browsers first                                                                     |
 | `npm audit --audit-level=high` | Registry advisory check used in CI                                                                                  |
 
-Playwright starts its own production preview on port 4391. Run `npm run build` before using the standalone browser commands. For focused checks use `npx playwright test --project=firefox`. The real WebGL smoke test uses desktop Chromium. Other projects also check the fallback. The renderer integration test uses real Three.js geometry and a simulated GPU.
+Playwright starts its own local preview of the production build. Run `npm run build` before using the standalone browser commands. For focused checks use `npx playwright test --project=firefox`. The real WebGL smoke test uses desktop Chromium. Other projects also check the fallback. The renderer integration test uses real Three.js geometry and a simulated GPU.
 
 - Open the report with `npx playwright show-report`. Failure traces stay in the report. Coverage is in `coverage/index.html`.
 - On isolated test runners, `PW_OFFLINE=1 npm run test:e2e` fulfills requests from the built files and blocks unexpected requests. Optional `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` selects an installed Chromium binary.
@@ -148,15 +149,32 @@ Axe scans use the WCAG A and AA tags through WCAG 2.2 that are available in axe-
 
 The [Portfolio workflow](.github/workflows/portfolio.yml) runs on pull requests, merge queue checks, pushes to `master` and manual dispatches. Opening a pull request starts CI for a feature branch.
 
-| Job                      | What has to pass                                                                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verify and build         | Install the lockfile with Node 24, audit for high or critical advisories, check formatting, run Vitest with coverage, type-check, build, and check links, assets and bundle size. |
-| Browser tests (chromium) | Check the downloaded build, run desktop Chromium with WebGL and the Pixel 7 profile.                                                                                              |
-| Browser tests (firefox)  | Check the same build and run desktop Firefox.                                                                                                                                     |
-| Browser tests (webkit)   | Check the same build and run desktop WebKit and the iPhone 14 profile.                                                                                                            |
-| Publish to GitHub Pages  | After all four jobs pass, a default-branch push or manual run can publish that run’s tested artifact. Pull requests skip this job.                                                |
+| Job                      | What has to pass                                                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verify and build         | Check the Node.js LTS pin, install locked dependencies, audit for high or critical advisories, check formatting and coverage, type-check, build and validate the site. |
+| Browser tests (chromium) | Check the downloaded build, run desktop Chromium with WebGL and the Pixel 7 profile.                                                                                   |
+| Browser tests (firefox)  | Check the same build and run desktop Firefox.                                                                                                                          |
+| Browser tests (webkit)   | Check the same build and run desktop WebKit and the iPhone 14 profile.                                                                                                 |
+| Publish to GitHub Pages  | After all four jobs pass, a default-branch push or manual run can publish that run’s tested artifact. Pull requests skip this job.                                     |
 
 The browser jobs run in parallel on Ubuntu 24.04. Each receives the same `portfolio-dist` artifact. Coverage and browser reports are retained for seven days. Only the deployment job has Pages and OIDC write permissions. Workflow actions are pinned to commits. [Dependabot](.github/dependabot.yml) checks monthly for action and npm updates.
+
+### Node.js updates
+
+The [Node LTS workflow](.github/workflows/node-lts.yml) checks weekly for a newer Node.js LTS release. It skips Current releases and never downgrades the pinned version. When a new LTS is available, the workflow refreshes the runtime pin, the matching major of `@types/node` and the lockfile. It runs `npm run verify` and saves a patch for review. It has read-only repository access.
+
+To review an update, download the **node-lts-update** artifact from the latest successful run on `master`. Extract `node-lts.patch` to your Downloads folder. From a clean branch based on that commit, run the following commands.
+
+```bash
+git apply --stat "$HOME/Downloads/node-lts.patch"
+git apply --index --check "$HOME/Downloads/node-lts.patch"
+git apply --index "$HOME/Downloads/node-lts.patch"
+git diff --cached
+```
+
+Check the proposed versions, then run `nvm install`, `npm ci` and `npm run verify` before opening a pull request. The browser checks run on the pull request.
+
+Dependabot skips standalone routine updates for `@types/node`. Other npm packages and GitHub Actions keep their own update schedules. Security fixes can arrive independently of Node.js releases.
 
 ### First deployment and rollback
 
@@ -165,37 +183,6 @@ The browser jobs run in parallel on Ubuntu 24.04. Each receives the same `portfo
 3. Review the build and three browser results on the pull request. Inspect a failing job’s report and trace before merging.
 4. After the merge, follow the new `master` run in [Actions](https://github.com/andreassosilo/andreassosilo.github.io/actions/workflows/portfolio.yml). To redeploy, select **Run workflow** on `master`.
 5. Inspect the deployment URL and test the home page and `/#playground` on the actual host. To roll back, revert the release commit through a PR. Restore former hosting settings separately if needed.
-
-## Point andreassosilo.dev at Pages
-
-The registered domain can remain at Squarespace. Check the current authoritative nameservers first. Edit the DNS zone there if another provider hosts it. Save the existing DNS values before editing. No password, DNS credential or verification token belongs in Git.
-
-1. In GitHub account **Settings → Pages**, add and verify the apex domain. Add the exact account verification TXT name and value shown by GitHub at your DNS provider. Keep the TXT record after verification.
-2. In repository **Settings → Pages → Custom domain**, save `andreassosilo.dev`. The original CNAME file is retained as a record. With a custom Pages workflow, GitHub uses the repository setting.
-3. In the Squarespace Domains dashboard, select the domain and open **DNS Settings**. Check any forwarding or parking rules. If the web records already match the table, leave them in place. Replace only conflicting web-host records. Leave unrelated MX, TXT and other service records intact. In a zone that already appends the domain, use the short host names below.
-
-| Type  | Host | Value                   |
-| ----- | ---- | ----------------------- |
-| A     | @    | 185.199.108.153         |
-| A     | @    | 185.199.109.153         |
-| A     | @    | 185.199.110.153         |
-| A     | @    | 185.199.111.153         |
-| CNAME | www  | andreassosilo.github.io |
-
-If the apex has existing AAAA records, ensure they also route to GitHub Pages. For IPv6 use all four addresses in the [current GitHub DNS table](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#dns-records-for-your-custom-domain). Avoid wildcard records. Keep the CNAME target free of a protocol or path.
-
-4. Allow the DNS check and certificate issuance to finish. Enable **Enforce HTTPS** when GitHub offers it. The .dev domain requires a valid HTTPS certificate in browsers. Confirm the apex and the www redirect.
-
-```bash
-dig +short NS andreassosilo.dev
-dig +short A andreassosilo.dev
-dig +short AAAA andreassosilo.dev
-dig +short CNAME www.andreassosilo.dev
-curl -fsSIL https://andreassosilo.dev/
-curl -fsSIL https://www.andreassosilo.dev/
-```
-
-See GitHub's [Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [domain verification guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and [custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## Assets
 

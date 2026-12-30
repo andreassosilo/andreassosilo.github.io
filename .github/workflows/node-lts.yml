@@ -1,0 +1,43 @@
+name: Node LTS updates
+
+on:
+  schedule:
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+          check-latest: true
+          package-manager-cache: false
+      - name: Prepare changes only on a newer LTS
+        id: candidate
+        run: node scripts/node-lts.mjs
+      - name: Check the updated lockfile and build
+        if: steps.candidate.outputs.upgrade == 'true'
+        run: |
+          git diff --check
+          git diff -- .nvmrc README.md package.json package-lock.json > node-lts.patch
+          npm ci --no-audit
+          npm audit --audit-level=high
+          npm run verify
+      - name: Save patch for manual review
+        if: steps.candidate.outputs.upgrade == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-lts-update
+          path: node-lts.patch
+          if-no-files-found: error
+          retention-days: 14
