@@ -73,7 +73,7 @@ test.describe('Progressive enhancement', () => {
     await expect(page.getByText(/synthetic documents/)).toBeVisible()
     await expect(page.getByRole('link', { name: 'LinkedIn' }).last()).toHaveAttribute(
       'href',
-      /linkedin.com/,
+      'https://www.linkedin.com/in/andreassosilo/',
     )
     await expect(page.getByRole('button', { name: 'Switch character' })).toBeDisabled()
   })
