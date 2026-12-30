@@ -1,0 +1,145 @@
+/* Match background-size: cover or the mobile art height, including extra-tall heroes. */
+.city-lights {
+  position: absolute;
+  height: var(--city-height, max(100cqh, calc(100cqw * 846 / 1860)));
+  aspect-ratio: 1860 / 846;
+  bottom: 0;
+  left: 92%;
+  translate: -92% 0;
+}
+.city-lights i,
+.twinkle,
+.meteor {
+  position: absolute;
+  opacity: 0;
+}
+.city-lights i {
+  translate: -50% -50%;
+}
+.beacon {
+  width: clamp(3px, 0.48cqh, 6px);
+  aspect-ratio: 1;
+  background: #fff3ec;
+  border-radius: 50%;
+  box-shadow:
+    0 0 2px 1px #ff5c68,
+    0 0 8px 3px #ff1d49,
+    0 0 17px 4px #ff2845b0;
+  animation: signal 5s ease-in-out infinite;
+}
+@keyframes signal {
+  0%,
+  32%,
+  100% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+}
+.window-light {
+  width: 0.16%;
+  height: 0.74%;
+  border-radius: 0.5px;
+  background: #ffdaad;
+  box-shadow: 0 0 4px #ff9977;
+  animation: lamplight ease-in-out infinite;
+}
+@keyframes lamplight {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  29%,
+  58% {
+    opacity: 0.85;
+  }
+  61% {
+    opacity: 0.28;
+  }
+  64% {
+    opacity: 0;
+  }
+}
+.twinkle {
+  width: clamp(7px, 1.3cqh, 14px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fff 10%, #deb2ff99 31%, transparent);
+  animation: twinkle ease-in-out infinite;
+}
+.twinkle:nth-child(3n) {
+  color: #f5baff;
+}
+.twinkle:nth-child(3n + 1) {
+  color: #b4bdff;
+}
+.twinkle::before,
+.twinkle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, currentColor, transparent) center/1px 100% no-repeat;
+}
+.twinkle::after {
+  rotate: 90deg;
+}
+@keyframes twinkle {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.meteor {
+  height: 1.5px;
+  width: clamp(80px, 13cqw, 240px);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, white, #e0b6ff 9%, #b983ff61 41%, transparent);
+  animation: shoot 1.45s ease-out;
+}
+.meteor::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  transform: translateY(-25%);
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 7px 2px #e2a4ff,
+    0 0 17px 4px #855aff;
+}
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scaleX(0.1);
+  }
+  18%,
+  45% {
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(-22vmin) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-43vmin) scaleX(0.12);
+  }
+}
+/* Pause CSS timelines in place, including the portal and puzzle. */
+#home[data-suspended] *,
+#home[data-suspended] *::before,
+#home[data-suspended] *::after {
+  animation-play-state: paused;
+}
+@media (forced-colors: active) {
+  .sky {
+    display: none;
+  }
+}

@@ -1,0 +1,61 @@
+.speedcube {
+  position: absolute;
+  pointer-events: none;
+  left: 82%;
+  top: 21%;
+  translate: -50% -50%;
+  font-size: 4.7cqw;
+  width: 3em;
+  height: 3em;
+  background: radial-gradient(closest-side, #ae77ff80, transparent);
+  box-shadow: 0 0 1.4em #a762ff7a;
+  border-radius: 50%;
+}
+.speedcube canvas {
+  position: absolute;
+  width: 159%;
+  height: 159%;
+  inset: -29.5%;
+}
+.speedcube svg {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+}
+.speedcube.playing {
+  animation: reveal-puzzle 5.8s ease-in-out both;
+}
+.playing::after {
+  content: '';
+  position: absolute;
+  top: -0.4em;
+  right: -0.8em;
+  width: 1.45em;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: spark 1s 4.65s both;
+}
+@keyframes reveal-puzzle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  7%,
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}

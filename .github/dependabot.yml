@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: monthly
+    groups:
+      test-tools:
+        patterns: ['vitest', '@vitest/*', '@testing-library/*', 'jsdom']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      graphics:
+        patterns: ['three', '@types/three']
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: monthly
