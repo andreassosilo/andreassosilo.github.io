@@ -20,6 +20,11 @@ jobs:
     name: Verify and build
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    # A full rerun creates a new archive. A deploy-only retry reuses the tested one.
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    outputs:
+      pages_artifact: ${{ env.PAGES_ARTIFACT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,12 +36,11 @@ jobs:
       - run: npm ci --no-audit
       - run: npm audit --audit-level=high
       - run: npm run verify
-      - name: Save tested build
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Package the site once for browser tests and Pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          name: portfolio-dist
+          name: ${{ env.PAGES_ARTIFACT }}
           path: dist/
-          if-no-files-found: error
           retention-days: 7
       - name: Save coverage
         if: always()
@@ -73,10 +77,13 @@ jobs:
       - run: npm ci --no-audit
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: portfolio-dist
-          path: dist
-      - name: Validate downloaded build
-        run: node scripts/check-build.mjs
+          name: ${{ needs.verify.outputs.pages_artifact }}
+          path: ${{ runner.temp }}/pages
+      - name: Extract and validate the Pages archive
+        run: |
+          mkdir dist
+          tar --extract --file "$RUNNER_TEMP/pages/artifact.tar" --directory dist --no-same-owner --no-same-permissions
+          node scripts/check-build.mjs
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npx playwright test ${{ matrix.projects }}
       - name: Save browser report and failure traces
@@ -109,14 +116,9 @@ jobs:
       group: portfolio-pages
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: portfolio-dist
-          path: dist
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: dist
       - name: Deploy verified artifact
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.verify.outputs.pages_artifact }}
