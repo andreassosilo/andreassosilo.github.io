@@ -157,7 +157,9 @@ The [Portfolio workflow](.github/workflows/portfolio.yml) runs on pull requests,
 | Browser tests (webkit)   | Check the same build and run desktop WebKit and the iPhone 14 profile.                                                                                                 |
 | Publish to GitHub Pages  | After all four jobs pass, a default-branch push or manual run can publish that run’s tested artifact. Pull requests skip this job.                                     |
 
-The browser jobs run in parallel on Ubuntu 24.04. Each receives the same `portfolio-dist` artifact. Coverage and browser reports are retained for seven days. Only the deployment job has Pages and OIDC write permissions. Workflow actions are pinned to commits. [Dependabot](.github/dependabot.yml) checks monthly for action and npm updates.
+The build job packages the site once and names the archive after the build attempt, for example `github-pages-1`. All three browser jobs unpack and test that archive in parallel on Ubuntu 24.04. The deployment job publishes the same archive after the tests pass. Retrying just the deployment reuses the tested archive.
+
+GitHub Actions retains the archive, coverage and browser reports for seven days. Only the deployment job has Pages and OIDC write permissions. Workflow actions are pinned to commits. [Dependabot](.github/dependabot.yml) checks monthly for action and npm updates.
 
 ### Node.js updates
 
