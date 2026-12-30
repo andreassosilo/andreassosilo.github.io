@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 4000 4000" style="enable-background:new 0 0 4000 4000;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;}
+	.st1{fill:url(#SVGID_1_);}
+	.st2{fill:#010044;}
+	.st3{fill:url(#SVGID_2_);}
+	.st4{fill:url(#SVGID_3_);}
+	.st5{fill:url(#SVGID_4_);}
+	.st6{fill:url(#SVGID_5_);}
+</style>
+<rect x="0" y="0" class="st2" width="4000" height="4000"/>
+<g>
+	<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="3242.6892" y1="1268.8634" x2="732.0163" y2="2736.7532">
+		<stop  offset="0" style="stop-color:#FD85FD"/>
+		<stop  offset="1" style="stop-color:#7E00D7"/>
+	</linearGradient>
+	<polygon class="st1" points="1163.59,1517.1 745.38,1275.64 745.38,2724.36 2000,3448.71 2000,2965.8 1163.59,2482.9 	"/>
+	<polygon class="st0" points="1581.79,1275.64 1163.59,1517.1 2000,2000 2000,2965.8 2418.21,2724.35 2418.21,2241.45
+		2418.21,1758.55 2000,1517.09 	"/>
+	<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="3246.0195" y1="1274.5597" x2="735.3467" y2="2742.4495">
+		<stop  offset="0" style="stop-color:#FD85FD"/>
+		<stop  offset="1" style="stop-color:#7E00D7"/>
+	</linearGradient>
+	<path class="st3" d="M2836.41,1034.19l-418.21-241.45L2000,551.29l-418.21,241.45L2000,1034.19v0l418.21,241.45l418.21,241.45V2000
+		v482.9v482.9l418.21-241.45v-482.9v-482.9v-482.9L2836.41,1034.19z M2474.38,1308.08l362.03,209.02L2474.38,1308.08z"/>
+</g>
+</svg>
